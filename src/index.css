@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Maritime Dashboard Design System - Ocean & Navigation Inspired */
+
+@import url("https://unpkg.com/leaflet@1.9.4/dist/leaflet.css");
+
+/* Fix blurry/fragmented tiles when container resizes */
+.leaflet-container {
+  image-rendering: auto;
+  background: transparent !important;
+  outline: none;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.leaflet-tile {
+  image-rendering: auto;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  backface-visibility: hidden;
+  max-width: none !important;
+  max-height: none !important;
+  width: 256px !important;
+  height: 256px !important;
+}
+
+/* Prevent chunky loading by ensuring tiles load smoothly */
+.leaflet-tile-container {
+  overflow: hidden;
+}
+
+.leaflet-zoom-animated .leaflet-tile {
+  transition: none !important;
+}
+
+/* Ensure proper layering and prevent visual artifacts */
+.leaflet-layer,
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out,
+.leaflet-control-attribution {
+  filter: none;
+}
+
+/* Fix for container sizing issues */
+.leaflet-container .leaflet-pane {
+  z-index: auto;
+}
+
+/* Smooth tile transitions */
+.leaflet-fade-anim .leaflet-tile {
+  opacity: 0;
+  transition: opacity 0.2s linear;
+}
+
+.leaflet-fade-anim .leaflet-tile-loaded {
+  opacity: 1;
+}
+
+@layer base {
+  :root {
+    /* Ocean-inspired color palette */
+    --background: 220 15% 97%;
+    --foreground: 210 40% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 40% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 40% 15%;
+
+    /* Navy blue primary - deep ocean */
+    --primary: 210 85% 25%;
+    --primary-foreground: 0 0% 98%;
+
+    /* Teal secondary - ocean surface */
+    --secondary: 185 25% 92%;
+    --secondary-foreground: 210 85% 25%;
+
+    --muted: 220 15% 95%;
+    --muted-foreground: 210 20% 55%;
+
+    /* Aqua accent - wave highlights */
+    --accent: 185 85% 45%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 92%;
+    --ring: 185 85% 45%;
+
+    --radius: 0.75rem;
+
+    /* Maritime-specific tokens */
+    --navbar: 210 95% 15%;
+    --navbar-foreground: 0 0% 98%;
+    
+    --sidebar: 220 20% 98%;
+    --sidebar-border: 220 15% 90%;
+    
+    --map-container: 200 25% 97%;
+    
+    /* Gradients */
+    --gradient-ocean: linear-gradient(135deg, hsl(210 85% 25%), hsl(185 85% 45%));
+    --gradient-wave: linear-gradient(90deg, hsl(185 85% 45%), hsl(200 85% 50%));
+    --gradient-depth: linear-gradient(180deg, hsl(210 85% 25%), hsl(210 95% 15%));
+    
+    /* Shadows */
+    --shadow-ship: 0 4px 20px -2px hsl(210 85% 25% / 0.15);
+    --shadow-panel: 0 2px 10px -2px hsl(210 85% 25% / 0.08);
+    --shadow-map: inset 0 1px 3px hsl(210 85% 25% / 0.1);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-wave: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
